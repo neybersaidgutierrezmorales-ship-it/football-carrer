@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTBALL CAREER</title>
+<meta name="theme-color" content="#020617">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#020617;color:#fff}
+header{background:#0a1a3a;padding:16px;text-align:center;border-bottom:3px solid #d4af37}
+header h1{margin:0;color:#d4af37;letter-spacing:2px} header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:650px;margin:auto;padding:14px;padding-bottom:40px}
+.card{background:#0f2347;border:1px solid #1e3a6e;border-radius:14px;padding:16px;margin:12px 0}
+h2{color:#d4af37;margin-top:0} h3{margin:10px 0 6px;color:#fff}
+input,select{width:100%;padding:12px;margin:6px 0 10px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;font-size:16px}
+button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:10px;background:#d4af37;color:#000;font-weight:800;font-size:16px}
+button.sec{background:#1e3a6e;color:#fff} button.ghost{background:transparent;border:1px solid #475569;color:#fff}
+.row{display:flex;gap:8px} .row button{flex:1}
+.stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1e293b}
+.badge{display:inline-block;background:#d4af37;color:#000;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800}
+.small{font-size:13px;color:#cbd5e1;line-height:1.5} .center{text-align:center}
+.opt{border:1px solid #475569;background:#020617;color:#fff;padding:14px;text-align:left}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>⚽ FOOTBALL CAREER</h1><p>Simulador de carrera futbolística • Mundo independiente</p></header>
+<main>
+<div id="pantalla-menu" class="card">
+<h2>Menú Principal</h2>
+<p class="small">Crea tu futbolista, juega partidos, toma decisiones secretas, ficha por otros clubes y luego conviértete en entrenador.</p>
+<button onclick="ir('crear')">▶️ NUEVA CARRERA</button>
+<button class="sec" onclick="continuar()">🔄 CONTINUAR CARRERA</button>
+<button class="sec" onclick="verMundo()">🌍 VER MUNDO</button>
+<button class="ghost" onclick="borrar()">🗑️ Borrar guardado</button>
+<p class="small center">Guardado automático en tu teléfono • Gratis • Sin cuentas</p>
+</div>
+
+<div id="pantalla-crear" class="card hidden">
+<h2>Crear Futbolista</h2>
+<input id="nombre" placeholder="Nombre y apellidos - Ej: Neyber Gutiérrez">
+<input id="edad" type="number" value="17" min="15" max="38" placeholder="Edad">
+<input id="nacionalidad" placeholder="Nacionalidad - Ej: Nicaragüense">
+<input id="nacimiento" placeholder="País de nacimiento - Ej: Nicaragua">
+<select id="posicion"><option>Delantero</option><option>Extremo</option><option>Mediocampista</option><option>Defensa</option><option>Portero</option></select>
+<input id="altura" placeholder="Altura - Ej: 1.78">
+<select id="pie"><option>Derecho</option><option>Izquierdo</option><option>Ambidiestro</option></select>
+<input id="dorsal" type="number" value="10" placeholder="Dorsal">
+<select id="club"><option>Real Estelí</option><option>Diriangén</option><option>Managua FC</option><option>Walter Ferretti</option><option>Juventus</option><option>Real Madrid</option><option>FC Barcelona</option><option>Man City</option></select>
+<button onclick="crearJugador()">✅ EMPEZAR CARRERA</button>
+<button class="ghost" onclick="ir('menu')">⬅️ Volver</button>
+</div>
+
+<div id="pantalla-carrera" class="hidden">
+<div class="card"><h2 id="t-nombre">Jugador</h2>
+<div id="t-info" class="small"></div>
+<div style="margin-top:10px"><span class="badge" id="t-club"></span> <span class="badge" id="t-temp"></span></div>
+<h3>Atributos</h3><div id="t-atr"></div>
+<h3>Estadísticas</h3><div id="t-stats"></div>
+</div>
+<div class="card"><h2>📅 Calendario</h2><p id="t-cal" class="small"></p>
+<div class="row"><button onclick="avanzar()">⏭️ AVANZAR SEMANA</button><button class="sec" onclick="jugarPartido()">⚽ JUGAR PARTIDO</button></div>
+<button class="sec" onclick="entrenar()">🏋️ ENTRENAR (+ Atributos)</button>
+<button class="sec" onclick="verOfertas()">💰 VER OFERTAS DE FICHAJE</button>
+<button class="sec" onclick="verRedes()">📱 REDES SOCIALES</button>
+<button class="sec" onclick="verPremios()">🏆 PREMIOS / GALA</button>
+<button class="sec" onclick="irEntrenador()">👔 CARRERA COMO ENTRENADOR</button>
+<button class="ghost" onclick="ir('menu')">🏠 Menú</button>
+</div>
+<div id="t-msg" class="card hidden"></div>
+</div>
+
+<div id="pantalla-partido" class="card hidden">
+<h2 id="m-titulo">Partido</h2>
+<p id="m-marcador" class="center" style="font-size:26px;font-weight:800"></p>
+<p id="m-evento" class="small"></p>
+<div id="m-opciones"></div>
+<button class="ghost" onclick="cerrarPartido()">Salir del partido</button>
+</div>
+
+<div id="pantalla-mundo" class="card hidden">
+<h2>🌍 Mundo - Liga Sim</h2>
+<p class="small">El mundo sigue aunque no juegues. Cada semana que avanzas, los demás clubes también juegan.</p>
+<div id="mundo-tabla"></div>
+<button class="ghost" onclick="ir('menu')">⬅️ Volver</button>
+</div>
+</main>
+<script>
+let S = JSON.parse(localStorage.getItem('fc_save')||'null');
+let clubes = ["Real Estelí","Diriangén","Managua FC","Walter Ferretti","Juventus","Real Madrid","FC Barcelona","Man City"];
+function guardar(){localStorage.setItem('fc_save',JSON.stringify(S))}
+function ir(p){
+  document.querySelectorAll('main > div').forEach(d=>d.classList.add('hidden'));
+  if(p==='menu') document.getElementById('pantalla-menu').classList.remove('hidden');
+  if(p==='crear') document.getElementById('pantalla-crear').classList.remove('hidden');
+  if(p==='mundo') document.getElementById('pantalla-mundo').classList.remove('hidden');
+}
+function msg(t){let e=document.getElementById('t-msg');e.classList.remove('hidden');e.innerHTML=t;window.scrollTo(0,document.body.scrollHeight)}
+function crearJugador(){
+  let n=document.getElementById('nombre').value||'Jugador Nuevo';
+  S={nombre:n,edad:+document.getElementById('edad').value||17,nac:document.getElementById('nacionalidad').value||'Nicaragüense',pais:document.getElementById('nacimiento').value||'Nicaragua',pos:document.getElementById('posicion').value,altura:document.getElementById('altura').value||'1.75',pie:document.getElementById('pie').value,dorsal:document.getElementById('dorsal').value||10,club:document.getElementById('club').value,semana:1,temp:1,goles:0,asist:0,partidos:0,puntos:0,media:65,ritmo:68,tiro:65,pase:64,def:55,ptsLiga:0,retirado:false};
+  guardar(); mostrarCarrera();
+}
+function continuar(){if(!S){alert('No hay partida. Crea una nueva carrera.');return} mostrarCarrera()}
+function mostrarCarrera(){
+  document.querySelectorAll('main > div').forEach(d=>d.classList.add('hidden'));
+  document.getElementById('pantalla-carrera').classList.remove('hidden');
+  document.getElementById('t-nombre').innerText=S.nombre+' #'+S.dorsal;
+  document.getElementById('t-info').innerHTML=`${S.pos} • ${S.edad} años • ${S.nac} • Nació en ${S.pais} • ${S.altura}m • Pie ${S.pie}`;
+  document.getElementById('t-club').innerText=S.club;
+  document.getElementById('t-temp').innerText='Temp '+S.temp+' - Semana '+S.semana;
+  document.getElementById('t-atr').innerHTML=`<div class="stat"><span>Ritmo</span><b>${S.ritmo}</b></div><div class="stat"><span>Tiro</span><b>${S.tiro}</b></div><div class="stat"><span>Pase</span><b>${S.pase}</b></div><div class="stat"><span>Defensa</span><b>${S.def}</b></div><div class="stat"><span>Media</span><b>${S.media}</b></div>`;
+  document.getElementById('t-stats').innerHTML=`<div class="stat"><span>Partidos</span><b>${S.partidos}</b></div><div class="stat"><span>Goles</span><b>${S.goles}</b></div><div class="stat"><span>Asistencias</span><b>${S.asist}</b></div><div class="stat"><span>Puntos en Liga</span><b>${S.ptsLiga}</b></div>`;
+  document.getElementById('t-cal').innerText=`Temporada ${S.temp} - Semana ${S.semana} de 38. Próximo rival: ${clubes[(S.semana+1)%clubes.length]}. Si avanzas, el mundo también simula.`;
+}
+function entrenar(){S.ritmo=Math.min(99,S.ritmo+1);S.tiro=Math.min(99,S.tiro+1);S.pase=Math.min(99,S.pase+1);S.media=Math.round((S.ritmo+S.tiro+S.pase+S.def)/4);S.edad+=0;guardar();mostrarCarrera();msg('🏋️ Entrenamiento completado. +1 en Ritmo, Tiro y Pase. Tu media ahora es '+S.media+'.')}
+function avanzar(){
+  S.semana++; if(S.semana>38){S.semana=1;S.temp++;S.edad++;msg('🎉 ¡Nueva temporada! Ahora tienes '+S.edad+' años. Se celebra la Gala de Premios.')}
+  let rival=clubes[Math.floor(Math.random()*clubes.length)];
+  msg('📅 Avanzaste a la Semana '+S.semana+'. En el mundo: '+rival+' ganó su partido 2-1. Otro club fichó a un joven. La liga se actualizó.');
+  guardar();mostrarCarrera();
+}
+let partido=null;
+function jugarPartido(){
+  document.getElementById('pantalla-carrera').classList.add('hidden');
+  document.getElementById('pantalla-partido').classList.remove('hidden');
+  let rival=clubes.filter(c=>c!==S.club)[Math.floor(Math.random()*7)];
+  partido={rival,mi:0,riv:0,evento:0,eventos:[
+    'Min 12: Te llega un pase en el área. ¿Qué haces?',
+    'Min 38: Tienes el balón en medio campo con espacio. ¿Qué haces?',
+    'Min 57: Tu compañero está solo frente al arco. ¿Qué haces?',
+    'Min 72: El rival ataca por tu banda. ¿Qué haces?',
+    'Min 88: Tiro libre a favor cerca del área. ¿Qué haces?'
+  ]};
+  pintarPartido();
+}
+function pintarPartido(){
+  document.getElementById('m-titulo').innerText=S.club+' vs '+partido.rival;
+  document.getElementById('m-marcador').innerText=S.club+' '+partido.mi+' - '+partido.riv+' '+partido.rival;
+  if(partido.evento>=partido.eventos.length){
+    S.partidos++;S.ptsLiga+= partido.mi>partido.riv?3:partido.mi===partido.riv?1:0;
+    let nota=(6+Math.random()*3).toFixed(1);
+    document.getElementById('m-evento').innerHTML=`🏁 <b>FINAL DEL PARTIDO</b><br>Resultado: ${partido.mi} - ${partido.riv}<br>Tu calificación: ${nota}<br>Goles: ${S.goles} • Asistencias: ${S.asist}`;
+    document.getElementById('m-opciones').innerHTML=`<button onclick="cerrarPartido()">✅ VOLVER A LA CARRERA</button>`;
+    guardar();return;
+  }
+  document.getElementById('m-evento').innerText=partido.eventos[partido.evento];
+  let ops=['Intentar jugada individual','Jugar seguro y pasar','Arriesgar con un pase largo'];
+  // Mezclar para que lo secreto sea aleatorio, sin colores ni pistas
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById('m-opciones').innerHTML=ops.map((o,i)=>`<button class="opt" onclick="elegir(${i},'${o}')">${o}</button>`).join('');
+  // Guardamos el orden real secreto: 0=positivo,1=regular,2=negativo según posición mezclada
+  partido.orden=ops;
+}
+function elegir(i,txt){
+  // El resultado depende de la posición aleatoria, no del texto
+  let r=Math.random();
+  let res='';
+  if(r<0.34){partido.mi++;S.goles+= partido.evento===2?0:1; if(partido.evento===2){S.asist++; partido.mi++;} res='✅ ¡CONSECUENCIA POSITIVA! Jugada perfecta. ¡GOL! El público te ovaciona.'}
+  else if(r<0.67){res='😐 CONSECUENCIA REGULAR. No pasó nada grave, el juego sigue igual.'}
+  else {partido.riv++; res='❌ CONSECUENCIA NEGATIVA. Perdiste el balón y el rival marcó.'}
+  partido.evento++;
+  document.getElementById('m-evento').innerHTML=`Elegiste: <b>${txt}</b><br><br>${res}`;
+  document.getElementById('m-opciones').innerHTML=`<button onclick="pintarPartido()">➡️ SIGUIENTE EVENTO</button>`;
+  document.getElementById('m-marcador').innerText=S.club+' '+partido.mi+' - '+partido.riv+' '+partido.rival;
+}
+function cerrarPartido(){document.getElementById('pantalla-partido').classList.add('hidden');mostrarCarrera()}
+function verOfertas(){
+  let c=clubes.filter(x=>x!==S.club)[Math.floor(Math.random()*7)];
+  msg(`💰 <b>OFERTA DE FICHAJE</b><br>${c} te quiere fichar.<br>Salario: $ ${(2000+S.media*100).toLocaleString()} por temporada.<br><button onclick="aceptarOferta('${c}')">✅ ACEPTAR</button> <button onclick="msg('Rechazaste la oferta. Sigues en ${S.club}.')">❌ RECHAZAR</button>`);
+}
+function aceptarOferta(c){S.club=c;guardar();mostrarCarrera();msg('🎉 ¡Fichaste por '+c+'! Presentación oficial: Bienvenido, #'+S.dorsal+' '+S.nombre);}
+function verRedes(){msg('📱 <b>REDES SOCIALES - FOOTBALL CAREER</b><br>@PeriodistaFut: "¡Qué partidazo de '+S.nombre+'! Media '+S.media+'"<br>@Fan_'+S.club.replaceAll(' ','')+': "Nuestro crack 🔥"<br>@RumorFichajes: "Se habla de ofertas por '+S.nombre+'..."<br><i>Las publicaciones reaccionan a tus goles: '+S.goles+' y asistencias: '+S.asist+'</i>')}
+function verPremios(){msg('🏆 <b>GALA - TEMPORADA '+S.temp+'</b><br>Balón de Oro: '+(S.goles>5?S.nombre:'Jugador Simulado')+'<br>Bota de Oro: '+(S.goles>5?S.nombre+ ' - '+S.goles+' goles':'Delantero Simulado')+'<br>Mejor Joven: '+S.nombre+'<br>Mejor XI: '+S.nombre+' incluido si tu media > 70. Tu media: '+S.media)}
+function irEntrenador(){if(S.edad<35){msg('👔 <b>Carrera de Entrenador</b><br>Todavía eres jugador. Cuando te retires a los 38 años podrás ser entrenador. Edad actual: '+S.edad+'. Sigue jugando y avanzando temporadas.');}else{msg('👔 ¡Ya puedes ser entrenador! Elige un club y dirige. (Estructura lista para la versión 2)')}}
+function verMundo(){ir('mundo');let h='<div class="stat"><span>Pos</span><b>Club - Pts</b></div>';clubes.forEach((c,i)=>{let pts=Math.floor(Math.random()*30)+10; if(c===S?.club) pts=S.ptsLiga; h+=`<div class="stat"><span>${i+1}. ${c}</span><b>${pts}</b></div>`});document.getElementById('mundo-tabla').innerHTML=h}
+function borrar(){localStorage.removeItem('fc_save');S=null;alert('Guardado borrado');ir('menu')}
+if(S) mostrarCarrera();
+</script>
+</body>
+</html>
